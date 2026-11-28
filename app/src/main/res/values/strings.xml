@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Walla</string>
+
+    <string name="btn_muat_ulang">Muat Ulang</string>
+    <string name="btn_camera">Camera</string>
+    <string name="btn_gallery">Gallery</string>
+    <string name="btn_read_more">Baca Selengkapnya..</string>
+
+    <string name="label_select_image_from">Select Image from</string>
+    <string name="label_business">Bisnis</string>
+    <string name="label_tech">Teknologi</string>
+    <string name="label_sport">Olahraga</string>
+
+    <string name="text_todo">TODO</string>
+
+    <string name="menu_open_in_browser">Buka di browser</string>
+
+    <string name="error_default">Something happens</string>
+    <string name="error_empty">No data</string>
+
+    <string name="title_news">feature-news</string>
+    <string name="title_wallpaper">feature-wallpaper</string>
+    <string name="title_home">Home</string>
+    <string name="title_search">Search</string>
+    <string name="title_saved">Saved</string>
+    <string name="title_preview">Preview</string>
+    <string name="title_collection">Collection</string>
+</resources>

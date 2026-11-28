@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a capability or improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user problem before the proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work? Alternatives you considered are welcome here too.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope notes
+      description: |
+        Which module would own this? Features depend on `domain` abstractions only, so new data
+        sources usually mean changes in `domain` + `data`/`driver` + `:injection`.
+    validations:
+      required: false

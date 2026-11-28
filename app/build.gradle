@@ -1,0 +1,82 @@
+apply plugin: 'com.android.application'
+
+def apikeyPropertiesFile = rootProject.file("apikey.properties")
+def apikeyProperties = new Properties()
+if (apikeyPropertiesFile.exists()) {
+    apikeyPropertiesFile.withInputStream { apikeyProperties.load(it) }
+}
+
+// Configuration comes from apikey.properties (gitignored). A fresh clone has no such file:
+// values fall back to empty strings so configuration and debug builds still work.
+// Copy apikey.properties.example to apikey.properties and fill it in to talk to Unsplash.
+def apikey = { String name, String fallback = "" ->
+    def value = (apikeyProperties.getProperty(name, fallback) ?: fallback).trim()
+    if (value.length() > 1 && value.startsWith('"') && value.endsWith('"')) {
+        value = value.substring(1, value.length() - 1)
+    }
+    return value
+}
+def buildConfigString = { String value ->
+    '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+}
+
+android {
+    namespace = "com.anangkur.wallpaper"
+    buildFeatures {
+        buildConfig = true
+    }
+    defaultConfig {
+        applicationId = "com.anangkur.wallpaper"
+        versionCode = Config.versionCode
+        versionName = Config.versionName
+
+        buildConfigField "String", "UNSPLASH_ACCESS_KEY", buildConfigString(apikey('UNSPLASH_ACCESS_KEY'))
+        buildConfigField "String", "UNSPLASH_SECRET_KEY", buildConfigString(apikey('UNSPLASH_SECRET_KEY'))
+        buildConfigField "String", "UNSPLASH_ENDPOINT", buildConfigString(apikey('UNSPLASH_ENDPOINT', 'https://api.unsplash.com/'))
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable = true
+        }
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    dynamicFeatures = [
+            ':features:home',
+            ':features:search',
+            ':features:saved',
+            ':features:preview',
+            ':features:collection'
+    ]
+}
+
+dependencies {
+    api project(':navigator')
+    api project(':injection')
+    api project(":domain")
+    api Deps.androidxAppCompat
+    api Deps.googleMaterial
+    api Deps.androidxConstraintLayout
+    api Deps.androidxRecyclerView
+    api Deps.androidxSwipeRefresh
+    api Deps.androidxCardView
+    implementation Deps.glide
+    implementation Deps.materialLoadingButton
+
+    testImplementation Deps.junit
+}
+
+// A release build is only meaningful with a real Unsplash key; fail early with a clear message.
+tasks.matching { it.name == 'assembleRelease' || it.name == 'bundleRelease' }.configureEach {
+    doFirst {
+        if (!apikey('UNSPLASH_ACCESS_KEY')) {
+            throw new GradleException(
+                'UNSPLASH_ACCESS_KEY is not set. Copy apikey.properties.example to apikey.properties ' +
+                'and fill in your Unsplash access key (https://unsplash.com/developers), then rebuild.')
+        }
+    }
+}

@@ -1,0 +1,9 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "com.anangkur.wallpaper.presentation"
+}
+
+dependencies {
+    implementation Deps.androidxFragment
+}

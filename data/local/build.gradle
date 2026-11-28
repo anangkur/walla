@@ -1,0 +1,12 @@
+apply plugin: 'com.android.library'
+
+android{
+    namespace = "com.anangkur.wallpaper.local"
+}
+
+dependencies {
+    implementation(project(':data'))
+    implementation(project(':driver:localdb'))
+    implementation(project(':driver:config'))
+    implementation Deps.androidxRoom
+}

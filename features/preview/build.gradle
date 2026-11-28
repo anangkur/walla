@@ -1,0 +1,9 @@
+apply plugin: 'com.android.dynamic-feature'
+
+android {
+    namespace = "com.anangkur.wallpaper.features.preview"
+}
+
+dependencies {
+    implementation project(':app')
+}

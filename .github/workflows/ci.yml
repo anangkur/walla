@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # The ubuntu-latest image already ships an Android SDK with accepted licenses, and AGP
+      # downloads any missing platform/build-tools itself. android-actions/setup-android@v3
+      # currently fails on the image's cmdline-tools 16 ("Failed to find package 'tools'").
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Release builds refuse to start without an Unsplash access key. CI has no real key, so it
+      # writes a placeholder value; the resulting APK is never published or signed for release.
+      - name: Provide build configuration
+        run: |
+          cp apikey.properties.example apikey.properties
+          sed -i 's/^UNSPLASH_ACCESS_KEY=.*/UNSPLASH_ACCESS_KEY=ci-placeholder-not-a-real-key/' apikey.properties
+
+      - name: Lint
+        run: ./gradlew --no-daemon --console=plain lint
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon --console=plain testDebugUnitTest
+
+      - name: Assemble release
+        run: ./gradlew --no-daemon --console=plain assembleRelease
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            **/build/reports/lint-results-*.html
+            **/build/reports/tests/
+          if-no-files-found: ignore

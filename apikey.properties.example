@@ -1,0 +1,8 @@
+# Copy this file to apikey.properties (repo root) and fill in your own values.
+# apikey.properties is gitignored; never commit real credentials.
+# Debug builds work with empty values (the app cannot reach Unsplash, everything else runs).
+# Release builds require UNSPLASH_ACCESS_KEY.
+# Get keys at https://unsplash.com/developers
+UNSPLASH_ACCESS_KEY=
+UNSPLASH_SECRET_KEY=
+UNSPLASH_ENDPOINT=https://api.unsplash.com/

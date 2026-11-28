@@ -1,0 +1,9 @@
+apply plugin: 'com.android.dynamic-feature'
+
+android {
+    namespace = "com.anangkur.wallpaper.feature.search"
+}
+
+dependencies {
+    implementation project(':app')
+}

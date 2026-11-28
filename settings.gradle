@@ -1,0 +1,37 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(org.gradle.api.initialization.resolve.RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Only source of com.github.anangkur:Material-Loading-Button
+        maven {
+            url = 'https://jitpack.io'
+            content { includeGroup 'com.github.anangkur' }
+        }
+    }
+}
+
+rootProject.name='Wallpaper App'
+include ':injection'
+include ':navigator'
+include ':features:home'
+include ':features:search'
+include ':features:saved'
+include ':features:preview'
+include ':app'
+include ':data'
+include ':data:local'
+include ':data:remote'
+include ':features:collection'
+include ':domain'
+include ':driver:rest'
+include ':driver:localdb'
+include ':driver:config'

@@ -1,0 +1,11 @@
+apply plugin: 'com.android.library'
+apply plugin: 'com.google.devtools.ksp'
+
+android{
+    namespace = "com.anangkur.wallpaper.localdb"
+}
+
+dependencies {
+    implementation Deps.androidxRoom
+    ksp Deps.androidxRoomCompiler
+}

@@ -1,0 +1,55 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath Deps.toolsGradleAndroid
+        // AGP 9 has built-in Kotlin support; these classpath entries are the documented way to
+        // upgrade the bundled Kotlin Gradle plugin and KSP (see Depedencies.kt for the pins).
+        classpath Deps.toolsKotlin
+        classpath Deps.toolsKsp
+    }
+}
+
+plugins {
+    id("dev.iurysouza.modulegraph") version "0.15.0"
+    id 'org.jetbrains.kotlin.jvm' version '2.4.21' apply false
+}
+
+moduleGraphConfig {
+    readmePath.set("./README.md")
+    heading = "### Module Graph"
+}
+
+// Repository declarations live in settings.gradle (dependencyResolutionManagement).
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            android {
+                compileSdk = Config.compileSdk
+
+                defaultConfig {
+                    minSdk = Config.minSdk
+                    targetSdk = Config.targetSdk
+                    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+                }
+
+                compileOptions {
+                    sourceCompatibility Config.javaVersion
+                    targetCompatibility Config.javaVersion
+                }
+
+                viewBinding {
+                    enabled = true
+                }
+            }
+        }
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
