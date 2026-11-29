@@ -20,6 +20,13 @@ def buildConfigString = { String value ->
     '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
 }
 
+def releaseVersionCode = project.hasProperty('wallaVersionCode')
+        ? project.property('wallaVersionCode').toString().toInteger()
+        : Config.versionCode
+def releaseVersionName = project.hasProperty('wallaVersionName')
+        ? project.property('wallaVersionName').toString()
+        : Config.versionName
+
 android {
     namespace = "com.anangkur.wallpaper"
     buildFeatures {
@@ -27,8 +34,8 @@ android {
     }
     defaultConfig {
         applicationId = "com.anangkur.wallpaper"
-        versionCode = Config.versionCode
-        versionName = Config.versionName
+        versionCode = releaseVersionCode
+        versionName = releaseVersionName
 
         buildConfigField "String", "UNSPLASH_ACCESS_KEY", buildConfigString(apikey('UNSPLASH_ACCESS_KEY'))
         buildConfigField "String", "UNSPLASH_SECRET_KEY", buildConfigString(apikey('UNSPLASH_SECRET_KEY'))
